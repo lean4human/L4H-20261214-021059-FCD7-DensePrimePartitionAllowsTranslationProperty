@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-021059-FCD7-DensePrimePartitionAllowsTranslationProperty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a5d98dd6f1f266d81104be3789dd45d748d93863e2a8908eb367909f9f9c2cba",
+      "source": {
+        "revision": "0ab5435c8bb48741a77a472f1a0cff0d206ef64a",
+        "path": "README.md",
+        "sha256": "6f16348fe9810fd580e57ac104496fcf6ca3301f36a14777849f319dd881408f",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 69, Translation Properties, item 5, second paragraph, the prime partition question.",
+        "prior_credit": "Liam Price posted an affirmative proof claim using GPT 5.6 Sol Pro and reported a revision addressing the inclusion of one. The complete revised argument awaits verification."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a partition $\\mathbb P=P\\sqcup Q$ and a constant $C>0$ such that, for every sufficiently large integer $x$,\n\n$$\n\\#\\{p\\in P:p\\le x\\}\\ge C\\frac{x}{\\log x},\n\\qquad\n\\#\\{q\\in Q:q\\le x\\}\\ge C\\frac{x}{\\log x}.\n$$\n\nwith $A_P$ also having the translation property?",
+          "title": "Erdős’s translation question for partitions into two large sets of primes",
+          "value": "The target fixes a single partition, demands a quantitative lower bound for both prime counting functions and requires exact recurrence of membership in its multiplicatively generated set."
+        },
+        "zh": {
+          "statement": "是否存在素数分割 $\\mathbb P=P\\sqcup Q$ 和常数 $C>0$，使得对每个充分大的整数 $x$ 都有\n\n$$\n\\#\\{p\\in P:p\\le x\\}\\ge C\\frac{x}{\\log x},\n\\qquad\n\\#\\{q\\in Q:q\\le x\\}\\ge C\\frac{x}{\\log x}.\n$$\n\n且 $A_P$ 具有平移性质？",
+          "title": "埃尔德什关于素数分割与平移性质的提问",
+          "value": "该目标固定同一个素数分割，要求两部分的素数计数同时满足定量下界，并检验由其中一部分素数生成的整数集是否完整重现每个初段的成员资格。"
+        }
+      }
+    }
+  }
 }
