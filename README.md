@@ -25,6 +25,46 @@ $$
 a\in A \iff a+t\in A \qquad (1\le a\le n).
 $$
 
+## Source attribution
+
+Authors: Paul Erdős
+
+Location: Printed p. 69, Translation Properties, item 5, second paragraph, the prime partition question.
+
+Liam Price posted an affirmative proof claim using GPT 5.6 Sol Pro and reported a revision addressing the inclusion of one. The complete revised argument awaits verification.
+
+Previous manuscript commit: `0ab5435c8bb48741a77a472f1a0cff0d206ef64a`
+
+## 中文题名
+
+埃尔德什关于素数分割与平移性质的提问
+
+## 中文题面
+
+是否存在素数分割 $\mathbb P=P\sqcup Q$ 和常数 $C>0$，使得对每个充分大的整数 $x$ 都有
+
+$$
+\#\{p\in P:p\le x\}\ge C\frac{x}{\log x},
+\qquad
+\#\{q\in Q:q\le x\}\ge C\frac{x}{\log x}.
+$$
+
+且 $A_P$ 具有平移性质？
+
+## 中文假设
+
+用 $\mathbb P$ 表示素数集。给定 $P\subseteq\mathbb P$，令 $A_P$ 为所有素因子均属于 $P$ 的正整数所成的集合。这里 $1\in A_P$。
+
+设 $A$ 为正整数的集合。如果对每个正整数 $n$，都存在整数 $t\ge 1$，使得
+$$
+a\in A \iff a+t\in A \qquad (1\le a\le n),
+$$
+则称 $A$ 具有平移性质。
+
+## 中文来源说明
+
+保罗·埃尔德什，Some Unconventional Problems in Number Theory（1979 年），印刷页第 69 页，「平移性质」第 5 项。关于只含一组指定素因子的整数的提问。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
