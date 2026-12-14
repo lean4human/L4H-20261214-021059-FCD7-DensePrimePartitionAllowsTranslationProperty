@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "0 和 1 都不在 primes。分割定义可表达空部分，随后的共同正下界排除了空部分。",
+      "clause": "prime-partition",
+      "conclusion": "原文把全体素数分成 q_i 和 r_i 两列，冻结题面的 P 对应 q_i，Q 对应 r_i。",
+      "definitions": "primes 用 Nat.Prime 刻画全体素数。P ⊆ primes 与 Q = primes \\ P 一起保证两部分不交、并集恰为 primes。",
+      "dependencies": "这里依赖 Mathlib 的 Nat.Prime、自然数集合和差集。补集的全集由 primes 明确限定。",
+      "hypotheses": "分割本身要求 P 是素数子集。其后两个计数下界要求同一分割的两部分都有足够多的素数。",
+      "nonvacuity": "取任一超过阈值的 x 时，公共下界为正，两部分各至少有一个素数。数量下界进一步迫使两类无限。",
+      "quantifiers": "存在量词只绑定一个自然数子集 P，位于下界和平移条件之前。给定 P 后，Q 唯一确定，不能随 x 或 n 更换。",
+      "scope_and_credit": "归属 Paul Erdős 1979 年第 69 页第 5 项第二段。这一条对应两类素数的分割。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X 可增大到 2，使对数分母为正。若把实数 x 取整，两边截断计数不变，右侧可用调整常数补偿。",
+      "clause": "common-threshold",
+      "conclusion": "同一个 C 和同一个 X 同时约束两项下界。若分别有常数和阈值，取常数的较小值和阈值的较大值即可。",
+      "definitions": "存在正实数 C 和自然数阈值 X，且 X 至少为 2。只在 X ≤ x 的自然数上实际要求计数下界。",
+      "dependencies": "依赖实数自然对数及有序环算术。若换用其他大于 1 的固定对数底，换底常数可吸收到 C 中。",
+      "hypotheses": "原文说 for every x，按 E675 固定题面解作对所有充分大的 x。逐字要求 x=2 时两类均达正下界会立即失败。",
+      "nonvacuity": "C>0 排除零下界。自然数阈值 X 总有无穷多个后继整数，可对任意更大的 x 实际检验。",
+      "quantifiers": "C 与 X 在全称 x 之前，并且都在 P 的存在量词之内。因此它们可依赖这个分割，不能随 x 改变。",
+      "scope_and_credit": "这里记录 Erdős 下界的渐近解释。托马斯·布卢姆的 E675 第二项明确写 all large x，给出可核对的重述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x 本身若为相应一侧的素数会被计入。用 C 的一半可把已给的弱下界转为同量级严格下界。",
+      "clause": "two-counting-bounds",
+      "conclusion": "Lean 左边写 C 乘以 x/log x，右边写计数，等价于双语题面的两个大于等于式。",
+      "definitions": "P ∩ Set.Iic x 和 Q ∩ Set.Iic x 分别收集不超过 x 的两类素数。其 ncard 是有限计数，之后转为实数。",
+      "dependencies": "Set.Iic 使用闭端点，Set.ncard 在截断有限时给出实际计数。x 和计数的实数强制转换保留相同的不等式方向。",
+      "hypotheses": "x 的阈值保证 x 和 log x 为正。P 和 Q 都已限定在 primes 内，每个截断又都位于有限自然数初段内。",
+      "nonvacuity": "x/log x 趋向无穷，所以两项计数都须无界。仅有某个范围的实例或任一有限素数集均不足以满足它。",
+      "quantifiers": "每个自然数 x≥X 都进入同一个合取式，固定的 C 同时用于 P 的计数和 Q 的计数。",
+      "scope_and_credit": "Erdős 要求两类各有足量素数。Price 摘要声称两边有指定比例的渐近式，若证实则在计数方面覆盖这两条下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 p 属于 P，则 p 及其正幂都在集合中。若 q 属于 Q，则 q 以及它的正倍数都被排除。",
+      "clause": "composed-positive-integers",
+      "conclusion": "由唯一素因子分解，正整数属于这个集合当且仅当可写为 P 中素数的有限乘积。乘积允许零个因子。",
+      "definitions": "0 < m 从定义排除 0。对 1 没有任何素数整除，因此全称条件成立，恰好对应空积。",
+      "dependencies": "此定义依赖自然数素性和整除。由素数整除积的性质，任取 P 内的 p，乘以 p 保持且反映正整数的成员资格。",
+      "hypotheses": "p.Prime 与 p∣m 都是蕴含的前件。P 固定为第一个素数类，素因子的幂次可任意。",
+      "nonvacuity": "由正计数可选取 P 中素数和 Q 中素数，因此 composed 在 1 与 Q 中素数处分别为真和假。",
+      "quantifiers": "composed 对每个自然数 m 定义。只有满足 Nat.Prime 且整除 m 的 p，才受 p∈P 的要求。",
+      "scope_and_credit": "原文说由 q_i 组成的整数，没有单独说明空积。双语冻结稿与 Formal Conjectures 固定版本都采用含 1 的约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 已纳入条件。上游版把 n=0 也写入全称量词，在该空区间可以令 t=1。",
+      "clause": "positive-shift",
+      "conclusion": "一个正平移量须重现给定长度的整个初段。各初段可以有各自的平移量，且 t 无上界条件。",
+      "definitions": "n 和 t 在 Lean 都取自然数。给定 t>0，t 对应题面中大于等于 1 的整数平移量。",
+      "dependencies": "Mathlib 的自然数序使 0<t 与 1≤t 等价。a+t 保持正性，题面所述正整数平移量完整落在该定义域。",
+      "hypotheses": "正区间长度通过蕴含作为前提。给定合格 n 后必须提供严格为正的 t，以排除恒等平移。",
+      "nonvacuity": "t=0 被排除。对于 n≥1 至少要检查 a=1，成员资格取真时就必须找到 1+t 仍在同一集合内。",
+      "quantifiers": "对每个 n≥1 存在一个 t。t 可依赖 n 和前面的分割，在量化区间中各整数 a 之前选定。",
+      "scope_and_credit": "该条来自第 5 项开头的平移定义以及 E675 的闭区间重述，服务于同一段落中的素数分割问句。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a=1 和 a=n 均被检查。即使以开上端点记载原文，对所有 n 的量化也允许将上界换成 n+1。",
+      "clause": "whole-prefix-equivalence",
+      "conclusion": "对 a 与 a+t 的成员资格逐点求等价，恰好重现初段的零一模式。正成员和负成员都须匹配。",
+      "definitions": "composed a 和 composed (a+t) 使用同一个 P。双条件 ↔ 同时保留原先属于集合和原先不属于集合的位置。",
+      "dependencies": "依赖自然数加法、序和命题双条件。若只从 2 开始核对，原件完整性论证给出了恢复 a=1 的乘法与同余步骤。",
+      "hypotheses": "只有原位置 a 需要在初段内，平移位置由相同的 t 确定，可以超过 n，也可以超过计数阈值 X。",
+      "nonvacuity": "当 n 达到某个 Q 中素数时，该位置必须保持不属于集合。同时 a=1 的平移位置必须属于集合。",
+      "quantifiers": "量词遍及一个共同 t 下的所有 a。两个前提 1≤a 和 a≤n 把 a 约束到完整闭初段。",
+      "scope_and_credit": "Price 摘要直接谈大于 1 的数。它若成立，可先取得从 2 开始的重现，再用完整性论证推出此处所需的完整初段。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每次失败的 a 可依赖 t，n 可依赖所考察的分割。最小位移及其增长率属于相邻问题。",
+      "clause": "joint-existence-and-direction",
+      "conclusion": "证明目标给出肯定答案。否证目标等价于每个满足计数条件的分割都存在一个正长度，使每个正平移至少有一处成员资格不符。",
+      "definitions": "这是一条闭合的肯定存在命题，两个素数类及其生成集均在命题内定义，没有外部见证或未绑定变量。",
+      "dependencies": "目标只导入 Mathlib 并直接定义闭合 Prop。固定上游声明的证明体是 sorry，只作为陈述的对照。",
+      "hypotheses": "需要同时满足两条最终计数界及一侧生成集的平移性质。两条计数界只约束最终下界。",
+      "nonvacuity": "下界排除了劣化分割，正位移排除了恒等重现，双向成员资格约束要求核对初段的每个位置。",
+      "quantifiers": "一个 P 的存在量词同时包住共同计数界与平移性质。C 和 X 的存在范围在计数合取项内，平移项仍使用同一个 P。",
+      "scope_and_credit": "原论文的开放提问归 Paul Erdős。冻结目标接受完整正证或否证，本站的数学结论由同一目标经正式检查后的证明回执确定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "df0db6b0a9eadff9cb695741f4eb775f554e58f3684204cfeda4c6a0e69810c6",
+  "repository": "lean4human/L4H-20261214-021059-FCD7-DensePrimePartitionAllowsTranslationProperty",
+  "reviewer_operation": "site-review-WWkSqpz_3WSa2bQa_UVTlylyHjWeGxqzGLY_G35EbBw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Paul Erdős 在 Mathematics Magazine 52 卷 2 期（1979 年 3 月）《Some Unconventional Problems in Number Theory》第 69 页（PDF 第 3 页）Translation Properties 第 5 项第二段写道 “both having for every x more than cx/log x terms not exceeding x”，随后问 “Can the sequence Q₁<Q₂<⋯ have the translation property?” 第一段先定义平移性质。第 70 页说明文章基于 1977 年的会议发言，具体题句和可确认的发表年固定到 1979 年。相邻的两平方和问题、素数尾列观察、无平方因子数最小位移问题各有不同对象或结论。固定 E675 题面说明阈值为充分大。对 x≥2，原文严格下界与冻结稿弱下界通过把正常数减半互推。若原文的 x 取充分大的实数，令 y=⌊x⌋，两边素数计数不变，而 y≥x/2 且 log y≤log x，故 y/log y≥x/(2 log x)。自然数版本和实数版本同阶等价。原扫描中平移端点符号的下笔容易和小于号混读。固定 E675 题面和 Lean 上游明确取 1≤a≤n，原问的“由这些素数组成”也未单列空积。即使将原稿读作只检查 2≤a<n，对本题的存在命题也是等价的。固定可行的下界分割，取 P 中素数 p≥2，令 f 为含 1 的生成集指示函数。已知每个从 2 开始的有限区间都可重现。任给 n≥1，令 S₀=0，依次选 p 个正位移 tᵢ，每个 tᵢ 在 [2,pn+Sᵢ₋₁] 保持 f，令 Sᵢ=Sᵢ₋₁+tᵢ。p+1 个部分和中有 Sⱼ、Sₖ 模 p 同余且 j<k。T=Sₖ−Sⱼ 为正且被 p 整除。对每个 2≤u≤pn，按顺序施加 tⱼ₊₁ 到 tₖ，每步输入都在所选范围内，所以 f(u)=f(u+T)。代入 u=pa，利用 f(pa)=f(a)，得对所有 1≤a≤n 都有 f(a)=f(a+T/p)。闭初段重现也直接涵盖从 2 开始的重现。该版本的筛法背景也未解决本问。设 B 为第二类素数 Q，则 A_P 恰为避开 B 中素数的正整数。由 Q 的计数下界作部分求和，截断倒数和至少按正倍数的 log log x 增长，因此原文的收敛倒数和与 o(log log x) 两个充分条件均不适用。 原文和题库重述见 https://old.renyi.hu/~p_erdos/1979-22.pdf#page=3 和 https://www.erdosproblems.com/675#content。",
+  "source_digest": "51e82023a2b3e8587a0f1653c2cccc44339b7e979872b14314e7a625aabdd09f",
+  "target_id": "proposition"
+}
